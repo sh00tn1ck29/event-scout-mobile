@@ -1,55 +1,63 @@
-import { useEffect, useState } from 'react';
-import { mockEvents } from '../data/mockEvents';
+import { useEffect, useState, useCallback } from 'react';
 import type { Event } from '../types/event';
+import { getEvents, toggleFavoriteDb } from '../database/eventRepository';
 
-interface EventsState {
-  events: Event[];
-  isLoading: boolean;
-  error: string | null;
+// Rozszerzamy interfejs Event o opcjonalne pole isFavorite do obsługi ulubionych w bazie
+export interface EventItemWithFavorite extends Event {
+    isFavorite?: boolean;
 }
 
-async function loadEvents(): Promise<Event[]> {
-  return mockEvents;
+interface EventsState {
+    events: EventItemWithFavorite[];
+    isLoading: boolean;
+    error: string | null;
+    refetchEvents: () => void;
+    toggleFavorite: (id: string) => void;
 }
 
 export function useEvents(): EventsState {
-  const [events, setEvents] = useState<Event[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+    const [events, setEvents] = useState<EventItemWithFavorite[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let isActive = true;
-
-    async function load() {
-      setIsLoading(true);
-      setError(null);
-
-      try {
-        const loadedEvents = await loadEvents();
-        if (isActive) {
-          setEvents(loadedEvents);
+    // Funkcja ładująca wydarzenia z bazy SQLite
+    const loadEventsFromDb = useCallback(() => {
+        setIsLoading(true);
+        setError(null);
+        try {
+            const data = getEvents() as EventItemWithFavorite[];
+            setEvents(data);
+        } catch (cause) {
+            setError('Nie udało się wczytać wydarzeń z bazy lokalnej.');
+        } finally {
+            setIsLoading(false);
         }
-      } catch (cause) {
-        if (isActive) {
-          setError(
-            cause instanceof Error && cause.message.length > 0
-              ? cause.message
-              : 'Nie udało się wczytać wydarzeń. Spróbuj ponownie później.',
-          );
-        }
-      } finally {
-        if (isActive) {
-          setIsLoading(false);
-        }
-      }
-    }
+    }, []);
 
-    void load();
+    useEffect(() => {
+        loadEventsFromDb();
+    }, [loadEventsFromDb]);
 
-    return () => {
-      isActive = false;
+    // Funkcja do zarządzania ulubionymi (aktualizuje stan i bazę)
+    const toggleFavorite = (id: string) => {
+        setEvents(prevEvents =>
+            prevEvents.map(event => {
+                if (event.id === id) {
+                    const currentStatus = Boolean(event.isFavorite);
+                    const newStatus = !currentStatus;
+                    toggleFavoriteDb(id, currentStatus);
+                    return { ...event, isFavorite: newStatus };
+                }
+                return event;
+            })
+        );
     };
-  }, []);
 
-  return { events, isLoading, error };
+    return {
+        events,
+        isLoading,
+        error,
+        refetchEvents: loadEventsFromDb,
+        toggleFavorite
+    };
 }

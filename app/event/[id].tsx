@@ -10,6 +10,7 @@ import { useEvents } from '../../hooks/useEvents';
 import { QuestStatus, distanceLabel } from '../../components/QuestStatus';
 import { PreviewNotice } from '../../components/PreviewNotice';
 import { PhotoCredit } from '../../components/PhotoCredit';
+import { PlaceRadar } from '../../components/PlaceRadar';
 
 export default function EventRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -68,6 +69,7 @@ export default function EventRoute() {
         <QuestStatus event={event} />
         <Text style={styles.sectionTitle}>O miejscu</Text>
         <Text style={styles.description}>{event.description}</Text>
+        <PlaceRadar key={event.id} distanceMeters={event.distanceMeters} isDiscovered={event.isDiscovered} />
         <View style={styles.metadataCard}>
           <MetadataRow icon={event.isDiscovered ? 'checkmark-circle-outline' : 'lock-closed-outline'} label="Twój quest" value={event.isDiscovered ? 'Miejsce odkryte' : 'Podejdź bliżej, aby odkryć'} />
           <Text style={styles.description}>

@@ -9,6 +9,7 @@ import { theme } from '../../constants/theme';
 import { useFavorites } from '../../context/FavoritesContext';
 import { useEvents } from '../../hooks/useEvents';
 import type { Event } from '../../types/event';
+import { PreviewNotice } from '../../components/PreviewNotice';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -55,20 +56,21 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
         <Text style={styles.eyebrow}>EVENT SCOUT</Text>
-        <Text style={styles.title}>Odkrywaj wydarzenia</Text>
+        <Text style={styles.title}>Odkrywaj Gdańsk</Text>
         <Text style={styles.description}>
-          Znajdź coś ciekawego w swojej okolicy.
+          Poznawaj miejsca, odkrywaj questy i zbieraj XP.
         </Text>
         <View style={styles.search}>
           <SearchBar value={searchQuery} onChangeText={setSearchQuery} />
         </View>
+        <PreviewNotice />
         <CategoryFilter
           categories={categories}
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
         />
         <Text style={styles.resultCount}>
-          Wydarzeń: {visibleEvents.length}
+          Miejsc: {visibleEvents.length}
         </Text>
       </View>
       <EventList
@@ -78,7 +80,7 @@ export default function HomeScreen() {
         error={error}
         favoriteIds={favoriteIds}
         onFavoritePress={(event) => toggleFavorite(event.id)}
-        emptyTitle="Nie znaleziono wydarzeń"
+        emptyTitle="Nie znaleziono miejsc"
         emptyDescription="Zmień frazę lub kategorię, aby zobaczyć inne propozycje."
       />
     </SafeAreaView>

@@ -6,7 +6,7 @@ interface LoadingIndicatorProps {
 }
 
 export function LoadingIndicator({
-  message = 'Ładowanie wydarzeń…',
+  message = 'Ładowanie miejsc…',
 }: LoadingIndicatorProps) {
   return (
     <View

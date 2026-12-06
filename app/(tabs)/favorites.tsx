@@ -7,6 +7,7 @@ import { theme } from '../../constants/theme';
 import { useFavorites } from '../../context/FavoritesContext';
 import { useEvents } from '../../hooks/useEvents';
 import type { Event } from '../../types/event';
+import { PreviewNotice } from '../../components/PreviewNotice';
 
 export default function FavoritesScreen() {
   const router = useRouter();
@@ -29,9 +30,10 @@ export default function FavoritesScreen() {
       <View style={styles.header}>
         <Text style={styles.title}>Ulubione</Text>
         <Text style={styles.description}>
-          Zapisane wydarzenia, do których chcesz wrócić.
+          Zapisane miejsca, do których chcesz wrócić.
         </Text>
       </View>
+      <PreviewNotice />
       <EventList
         events={favoriteEvents}
         onEventPress={handleEventPress}
@@ -40,7 +42,7 @@ export default function FavoritesScreen() {
         favoriteIds={favoriteIds}
         onFavoritePress={(event) => toggleFavorite(event.id)}
         emptyTitle="Nie masz jeszcze ulubionych"
-        emptyDescription="Dodaj wydarzenie do ulubionych, a pojawi się tutaj."
+        emptyDescription="Dodaj miejsce do ulubionych, a pojawi się tutaj."
       />
     </SafeAreaView>
   );

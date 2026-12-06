@@ -11,24 +11,30 @@ import { theme } from '../constants/theme';
 
 interface EventImageProps {
   imageUrl?: string;
+  imageAsset?: number;
+  accessibilityLabel?: string;
   containerStyle?: StyleProp<ViewStyle>;
   placeholderIconSize?: number;
 }
 
 export function EventImage({
   imageUrl,
+  imageAsset,
+  accessibilityLabel,
   containerStyle,
   placeholderIconSize = 26,
 }: EventImageProps) {
-  const [failedImageUrl, setFailedImageUrl] = useState<string | undefined>();
-  const showImage = Boolean(imageUrl) && failedImageUrl !== imageUrl;
+  const [failedImage, setFailedImage] = useState<string | number | undefined>();
+  const imageKey = imageAsset ?? imageUrl;
+  const showImage = imageKey !== undefined && imageKey !== failedImage;
 
   return (
     <View style={[styles.container, containerStyle]}>
       {showImage ? (
         <Image
-          source={{ uri: imageUrl }}
-          onError={() => setFailedImageUrl(imageUrl)}
+          source={imageAsset ?? { uri: imageUrl }}
+          accessibilityLabel={accessibilityLabel}
+          onError={() => setFailedImage(imageKey)}
           resizeMode="cover"
           style={styles.image}
         />

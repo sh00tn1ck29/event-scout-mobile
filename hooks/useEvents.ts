@@ -34,7 +34,7 @@ export function useEvents(): EventsState {
           setError(
             cause instanceof Error && cause.message.length > 0
               ? cause.message
-              : 'Nie udało się wczytać wydarzeń. Spróbuj ponownie później.',
+              : 'Nie udało się wczytać miejsc. Spróbuj ponownie później.',
           );
         }
       } finally {

@@ -25,9 +25,9 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Wydarzenia',
+          title: 'Miejsca',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="compass-outline" color={color} size={size} />
+            <Ionicons name="compass-outline" color={typeof color === 'string' ? color : theme.colors.textMuted} size={size} />
           ),
         }}
       />
@@ -36,7 +36,7 @@ export default function TabLayout() {
         options={{
           title: 'Ulubione',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="heart-outline" color={color} size={size} />
+            <Ionicons name="heart-outline" color={typeof color === 'string' ? color : theme.colors.textMuted} size={size} />
           ),
         }}
       />
@@ -45,7 +45,16 @@ export default function TabLayout() {
         options={{
           title: 'Mapa',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="map-outline" color={color} size={size} />
+            <Ionicons name="map-outline" color={typeof color === 'string' ? color : theme.colors.textMuted} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="progress"
+        options={{
+          title: 'Postęp',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="trophy-outline" color={typeof color === 'string' ? color : theme.colors.textMuted} size={size} />
           ),
         }}
       />

@@ -19,8 +19,8 @@ interface SearchBarProps {
 export function SearchBar({
   value,
   onChangeText,
-  placeholder = 'Szukaj wydarzeń',
-  accessibilityLabel = 'Szukaj wydarzeń',
+  placeholder = 'Szukaj miejsc',
+  accessibilityLabel = 'Szukaj miejsc',
   returnKeyType = 'search',
 }: SearchBarProps) {
   return (

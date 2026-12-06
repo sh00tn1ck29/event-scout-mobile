@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 export default function MapScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Mapa wydarzeń</Text>
+      <Text style={styles.title}>Mapa miejsc</Text>
       <View style={styles.placeholder}>
         <Ionicons name="map-outline" size={40} color="#4057D6" />
         <Text style={styles.placeholderTitle}>Mapa pojawi się wkrótce</Text>

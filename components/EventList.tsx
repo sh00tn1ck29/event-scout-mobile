@@ -27,7 +27,7 @@ export function EventList({
   onFavoritePress,
   isLoading = false,
   error = null,
-  emptyTitle = 'Nie znaleziono wydarzeń',
+  emptyTitle = 'Nie znaleziono miejsc',
   emptyDescription = 'Spróbuj zmienić wyszukiwanie lub wybraną kategorię.',
 }: EventListProps) {
   if (isLoading) {
@@ -43,7 +43,7 @@ export function EventList({
       <View style={styles.stateContainer}>
         <EmptyState
           iconName="alert-circle-outline"
-          title="Nie udało się wczytać wydarzeń"
+          title="Nie udało się wczytać miejsc"
           description={error}
         />
       </View>

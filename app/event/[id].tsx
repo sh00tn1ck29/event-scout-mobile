@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { EmptyState } from '../../components/EmptyState';
 import { EventImage } from '../../components/EventImage';
@@ -7,6 +7,9 @@ import { FavoriteButton } from '../../components/FavoriteButton';
 import { theme } from '../../constants/theme';
 import { useFavorites } from '../../context/FavoritesContext';
 import { useEvents } from '../../hooks/useEvents';
+import { QuestStatus, distanceLabel } from '../../components/QuestStatus';
+import { PreviewNotice } from '../../components/PreviewNotice';
+import { PhotoCredit } from '../../components/PhotoCredit';
 
 export default function EventRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -15,13 +18,13 @@ export default function EventRoute() {
   const { isFavorite, toggleFavorite } = useFavorites();
   const content = isLoading ? (
     <View style={styles.stateContainer}>
-      <Text style={styles.loadingText}>Ładowanie wydarzenia…</Text>
+      <Text style={styles.loadingText}>Ładowanie miejsca…</Text>
     </View>
   ) : error ? (
     <View style={styles.stateContainer}>
       <EmptyState
         iconName="alert-circle-outline"
-        title="Nie udało się wczytać wydarzenia"
+        title="Nie udało się wczytać miejsca"
         description={error}
       />
     </View>
@@ -33,10 +36,14 @@ export default function EventRoute() {
     >
       <EventImage
         imageUrl={event.imageUrl}
+        imageAsset={event.imageAsset}
+        accessibilityLabel={event.title}
         containerStyle={styles.hero}
         placeholderIconSize={48}
       />
       <View style={styles.details}>
+        {event.imageCredit ? <PhotoCredit credit={event.imageCredit} /> : null}
+        <PreviewNotice />
         <Text style={styles.category}>{event.category}</Text>
         <View style={styles.titleRow}>
           <Text style={styles.title}>{event.title}</Text>
@@ -47,9 +54,9 @@ export default function EventRoute() {
         </View>
         <View style={styles.metadataCard}>
           <MetadataRow
-            icon="calendar-outline"
-            label="Data i godzina"
-            value={`${event.date} · ${event.time}`}
+            icon="navigate-outline"
+            label="Odległość"
+            value={distanceLabel(event.distanceMeters)}
           />
           <View style={styles.divider} />
           <MetadataRow
@@ -58,16 +65,27 @@ export default function EventRoute() {
             value={event.location}
           />
         </View>
-        <Text style={styles.sectionTitle}>O wydarzeniu</Text>
+        <QuestStatus event={event} />
+        <Text style={styles.sectionTitle}>O miejscu</Text>
         <Text style={styles.description}>{event.description}</Text>
+        <View style={styles.metadataCard}>
+          <MetadataRow icon={event.isDiscovered ? 'checkmark-circle-outline' : 'lock-closed-outline'} label="Twój quest" value={event.isDiscovered ? 'Miejsce odkryte' : 'Podejdź bliżej, aby odkryć'} />
+          <Text style={styles.description}>
+            {event.isDiscovered ? event.quest : 'Treść zadania poznasz po zbliżeniu się do miejsca na odległość 25 m lub mniejszą.'}
+          </Text>
+          <Text style={styles.reward}>Nagroda: {event.xp} XP</Text>
+          <Pressable disabled accessibilityRole="button" accessibilityState={{ disabled: true }} style={styles.discoverButton}>
+            <Text style={styles.discoverLabel}>{event.isDiscovered ? 'Quest już odkryty' : 'Odkryj quest · wymagana lokalizacja'}</Text>
+          </Pressable>
+        </View>
       </View>
     </ScrollView>
   ) : (
     <View style={styles.stateContainer}>
       <EmptyState
         iconName="search-outline"
-        title="Nie znaleziono wydarzenia"
-        description="To wydarzenie może być niedostępne lub zostało usunięte."
+        title="Nie znaleziono miejsca"
+        description="To miejsce może być niedostępne lub zostało usunięte."
       />
     </View>
   );
@@ -77,7 +95,7 @@ export default function EventRoute() {
       <Stack.Screen
         options={{
           headerShown: true,
-          title: 'Szczegóły wydarzenia',
+          title: 'Szczegóły miejsca',
           headerBackTitle: 'Wróć',
           headerTintColor: theme.colors.primary,
           headerStyle: { backgroundColor: theme.colors.background },
@@ -109,6 +127,9 @@ function MetadataRow({ icon, label, value }: MetadataRowProps) {
 }
 
 const styles = StyleSheet.create({
+  reward: { marginTop: 16, color: theme.colors.primary, fontSize: 17, fontWeight: '700' },
+  discoverButton: { backgroundColor: theme.colors.placeholder, padding: 16, borderRadius: 14, marginTop: 16, alignItems: 'center' },
+  discoverLabel: { color: theme.colors.textSecondary, fontWeight: '600', textAlign: 'center' },
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,

@@ -1,0 +1,57 @@
+﻿[
+    {
+        "source":  "https://commons.wikimedia.org/wiki/File:%C5%BBuraw_in_Gda%C5%84sk.jpg",
+        "height":  850,
+        "id":  "zuraw",
+        "authorHtml":  "\u003ca href=\"//commons.wikimedia.org/wiki/User:DerHexer\" title=\"User:DerHexer\"\u003eDerHexer\u003c/a\u003e",
+        "license":  "CC BY-SA 3.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
+        "width":  1280,
+        "title":  "File:Żuraw in Gdańsk.jpg",
+        "download":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/%C5%BBuraw_in_Gda%C5%84sk.jpg/1280px-%C5%BBuraw_in_Gda%C5%84sk.jpg?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail"
+    },
+    {
+        "source":  "https://commons.wikimedia.org/wiki/File:Neptun_Gda%C5%84sk.JPG",
+        "height":  1280,
+        "id":  "neptun",
+        "authorHtml":  "\u003ca href=\"//commons.wikimedia.org/wiki/User:Wisniowy\" title=\"User:Wisniowy\"\u003eWisniowy\u003c/a\u003e",
+        "license":  "Public domain",
+        "licenseUrl":  null,
+        "width":  960,
+        "title":  "File:Neptun Gdańsk.JPG",
+        "download":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Neptun_Gda%C5%84sk.JPG/960px-Neptun_Gda%C5%84sk.JPG?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail"
+    },
+    {
+        "source":  "https://commons.wikimedia.org/wiki/File:Gora_Gradowa.JPG",
+        "height":  721,
+        "id":  "gora-gradowa",
+        "authorHtml":  "\u003ca href=\"//commons.wikimedia.org/wiki/User:Artur_Andrzej\" title=\"User:Artur Andrzej\"\u003eArtur Andrzej\u003c/a\u003e",
+        "license":  "Public domain",
+        "licenseUrl":  null,
+        "width":  1280,
+        "title":  "File:Gora Gradowa.JPG",
+        "download":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Gora_Gradowa.JPG/1280px-Gora_Gradowa.JPG?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail"
+    },
+    {
+        "source":  "https://commons.wikimedia.org/wiki/File:Park_Oliwski_10.jpg",
+        "height":  841,
+        "id":  "park-oliwski",
+        "authorHtml":  "\u003ca href=\"//commons.wikimedia.org/wiki/User:%D0%90%D0%B8%D0%BC%D0%B0%D0%B8%D0%BD%D0%B0_%D1%85%D0%B8%D0%BA%D0%B0%D1%80%D0%B8\" title=\"User:Аимаина хикари\"\u003eАимаина хикари\u003c/a\u003e",
+        "license":  "CC0",
+        "licenseUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "width":  1280,
+        "title":  "File:Park Oliwski 10.jpg",
+        "download":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Park_Oliwski_10.jpg/1280px-Park_Oliwski_10.jpg?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail"
+    },
+    {
+        "source":  "https://commons.wikimedia.org/wiki/File:Gdansk_Brama_Wyzynna.jpg",
+        "height":  960,
+        "id":  "brama-wyzynna",
+        "authorHtml":  "\u003ca href=\"//commons.wikimedia.org/wiki/User:Andrzej_O\" title=\"User:Andrzej O\"\u003eAndrzej Otrębski\u003c/a\u003e",
+        "license":  "CC BY-SA 3.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
+        "width":  1280,
+        "title":  "File:Gdansk Brama Wyzynna.jpg",
+        "download":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Gdansk_Brama_Wyzynna.jpg/1280px-Gdansk_Brama_Wyzynna.jpg?utm_source=commons.wikimedia.org\u0026utm_campaign=imageinfo\u0026utm_content=thumbnail"
+    }
+]

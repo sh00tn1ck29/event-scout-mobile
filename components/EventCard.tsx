@@ -4,6 +4,7 @@ import { theme } from '../constants/theme';
 import type { Event } from '../types/event';
 import { FavoriteButton } from './FavoriteButton';
 import { EventImage } from './EventImage';
+import { QuestStatus, distanceLabel } from './QuestStatus';
 
 interface EventCardProps {
   event: Event;
@@ -22,7 +23,7 @@ export function EventCard({
     <View style={styles.card}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Szczegóły wydarzenia: ${event.title}`}
+        accessibilityLabel={`Szczegóły miejsca: ${event.title}`}
         onPress={() => onPress(event)}
         style={({ pressed }) => [
           styles.content,
@@ -31,6 +32,8 @@ export function EventCard({
       >
         <EventImage
           imageUrl={event.imageUrl}
+          imageAsset={event.imageAsset}
+          accessibilityLabel={event.title}
           containerStyle={styles.imageContainer}
         />
         <View style={styles.details}>
@@ -42,12 +45,12 @@ export function EventCard({
           </Text>
           <View style={styles.metadata}>
             <Ionicons
-              name="calendar-outline"
+              name="navigate-outline"
               size={14}
               color={theme.colors.textMuted}
             />
             <Text numberOfLines={1} style={styles.metadataText}>
-              {event.date} · {event.time}
+              {distanceLabel(event.distanceMeters)}
             </Text>
           </View>
           <View style={styles.metadata}>
@@ -60,6 +63,7 @@ export function EventCard({
               {event.location}
             </Text>
           </View>
+          <QuestStatus event={event} />
         </View>
       </Pressable>
       {onFavoritePress ? (

@@ -5,14 +5,16 @@ import { EventList } from '../../components/EventList';
 import { PreviewNotice } from '../../components/PreviewNotice';
 import { theme } from '../../constants/theme';
 import { useEvents } from '../../hooks/useEvents';
-import { useFavorites } from '../../context/FavoritesContext';
+import { useFavorites } from '../../hooks/useFavorites';
+import { useScoutStore } from '../../src/store/useScoutStore';
+import { selectTotalXp } from '../../src/store/createScoutStore';
 
 export default function ProgressScreen() {
   const router = useRouter();
   const { events, isLoading, error } = useEvents();
   const { favoriteIds, toggleFavorite } = useFavorites();
   const discovered = events.filter((event) => event.isDiscovered);
-  const xp = discovered.reduce((total, event) => total + event.xp, 0);
+  const xp = useScoutStore(selectTotalXp);
 
   return <SafeAreaView style={styles.container} edges={['top']}>
     <Text style={styles.title}>Twoja przygoda</Text>

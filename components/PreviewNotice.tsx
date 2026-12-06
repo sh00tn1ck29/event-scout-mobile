@@ -2,7 +2,7 @@ import { Text, StyleSheet } from 'react-native';
 import { theme } from '../constants/theme';
 
 export function PreviewNotice() {
-  return <Text style={styles.notice}>Podgląd · przykładowe miejsca, odkrycia i XP. Lokalizacja nie jest jeszcze połączona.</Text>;
+  return <Text style={styles.notice}>Podgląd · przykładowe miejsca, odkrycia i XP. Ulubione są przechowywane tylko do restartu aplikacji. Lokalizacja nie jest jeszcze połączona.</Text>;
 }
 
 const styles = StyleSheet.create({

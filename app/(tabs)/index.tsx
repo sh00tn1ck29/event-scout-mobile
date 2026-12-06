@@ -6,7 +6,7 @@ import { CategoryFilter } from '../../components/CategoryFilter';
 import { EventList } from '../../components/EventList';
 import { SearchBar } from '../../components/SearchBar';
 import { theme } from '../../constants/theme';
-import { useFavorites } from '../../context/FavoritesContext';
+import { useFavorites } from '../../hooks/useFavorites';
 import { useEvents } from '../../hooks/useEvents';
 import type { Event } from '../../types/event';
 import { PreviewNotice } from '../../components/PreviewNotice';

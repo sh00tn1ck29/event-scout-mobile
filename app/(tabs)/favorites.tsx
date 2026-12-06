@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StyleSheet, Text, View } from 'react-native';
 import { EventList } from '../../components/EventList';
 import { theme } from '../../constants/theme';
-import { useFavorites } from '../../context/FavoritesContext';
+import { useFavorites } from '../../hooks/useFavorites';
 import { useEvents } from '../../hooks/useEvents';
 import type { Event } from '../../types/event';
 import { PreviewNotice } from '../../components/PreviewNotice';

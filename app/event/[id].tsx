@@ -5,7 +5,7 @@ import { EmptyState } from '../../components/EmptyState';
 import { EventImage } from '../../components/EventImage';
 import { FavoriteButton } from '../../components/FavoriteButton';
 import { theme } from '../../constants/theme';
-import { useFavorites } from '../../context/FavoritesContext';
+import { useFavorites } from '../../hooks/useFavorites';
 import { useEvents } from '../../hooks/useEvents';
 import { QuestStatus, distanceLabel } from '../../components/QuestStatus';
 import { PreviewNotice } from '../../components/PreviewNotice';

@@ -1,32 +1,88 @@
-import * as SQLite from 'expo-sqlite';
+import * as SQLite from "expo-sqlite";
 
-// Otwarcie bazy danych SQLite
-const db = SQLite.openDatabaseSync('eventscout.db');
+const db = SQLite.openDatabaseSync("eventscout.db");
 
-
- // Inicjalizacja bazy danych ñ tworzy tabelÍ events, jeúli jeszcze nie istnieje.
 export function initDatabase(): void {
-    try {
-        db.execSync(`
+  try {
+    db.execSync(`
       PRAGMA journal_mode = WAL;
-      CREATE TABLE IF NOT EXISTS events (
+      PRAGMA foreign_keys = ON;
+
+      -- 1. Miejsca (wydarzenia / punkty / dane Gda≈Ñska, ZTM, TRISTAR)
+      CREATE TABLE IF NOT EXISTS places (
         id TEXT PRIMARY KEY NOT NULL,
         title TEXT NOT NULL,
-        description TEXT,
-        category TEXT,
-        date TEXT NOT NULL,
-        time TEXT,
-        location TEXT,
-        imageUrl TEXT,
+        description TEXT DEFAULT '',
+        category TEXT DEFAULT 'Og√≥lne',
+        source TEXT DEFAULT 'local',
+        date TEXT DEFAULT '',
+        time TEXT DEFAULT '',
+        location TEXT DEFAULT '',
         latitude REAL,
         longitude REAL,
-        isFavorite INTEGER DEFAULT 0
+        imageUrl TEXT DEFAULT '',
+        updatedAt TEXT NOT NULL
       );
+
+      -- 2. Questy
+      CREATE TABLE IF NOT EXISTS quests (
+        id TEXT PRIMARY KEY NOT NULL,
+        placeId TEXT,
+        title TEXT NOT NULL,
+        description TEXT DEFAULT '',
+        xpReward INTEGER DEFAULT 50,
+        isCompleted INTEGER DEFAULT 0,
+        completedAt TEXT
+      );
+
+      -- 3. Odkrycia (odwiedzone / odblokowane miejsca lub questy)
+      CREATE TABLE IF NOT EXISTS discoveries (
+        id TEXT PRIMARY KEY NOT NULL,
+        userId TEXT NOT NULL,
+        placeId TEXT NOT NULL,
+        discoveredAt TEXT NOT NULL,
+        note TEXT DEFAULT ''
+      );
+
+      -- 4. XP i poziom u≈ºytkownika
+      CREATE TABLE IF NOT EXISTS user_xp (
+        userId TEXT PRIMARY KEY NOT NULL,
+        xp INTEGER DEFAULT 0,
+        level INTEGER DEFAULT 1,
+        updatedAt TEXT NOT NULL
+      );
+
+      -- 5. Ulubione (trwa≈Çy zapis offline)
+      CREATE TABLE IF NOT EXISTS favorites (
+        userId TEXT NOT NULL,
+        placeId TEXT NOT NULL,
+        createdAt TEXT NOT NULL,
+        PRIMARY KEY (userId, placeId)
+      );
+
+      -- 6. U≈ºytkownicy (has≈Ça haszowane, nigdy jawne!)
+      CREATE TABLE IF NOT EXISTS users (
+        id TEXT PRIMARY KEY NOT NULL,
+        username TEXT UNIQUE NOT NULL,
+        email TEXT UNIQUE,
+        passwordHash TEXT NOT NULL,
+        createdAt TEXT NOT NULL
+      );
+
+      -- Indeksy przyspieszajƒÖce zapytania i Bounding Box
+      CREATE INDEX IF NOT EXISTS idx_places_coords ON places (latitude, longitude);
+      CREATE INDEX IF NOT EXISTS idx_places_category ON places (category);
+      CREATE INDEX IF NOT EXISTS idx_places_source ON places (source);
+      CREATE INDEX IF NOT EXISTS idx_discoveries_user ON discoveries (userId);
+      CREATE INDEX IF NOT EXISTS idx_favorites_user ON favorites (userId);
     `);
-        console.log('Baza danych SQLite zosta≥a pomyúlnie zainicjalizowana.');
-    } catch (error) {
-        console.error('B≥πd podczas inicjalizacji bazy danych:', error);
-    }
+
+    console.log(
+      "Baza SQLite (WAL, tabele, indeksy) zainicjalizowana poprawnie.",
+    );
+  } catch (error) {
+    console.error("B≈ÇƒÖd podczas inicjalizacji bazy danych:", error);
+  }
 }
 
 export default db;

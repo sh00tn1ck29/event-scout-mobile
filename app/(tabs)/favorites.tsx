@@ -6,16 +6,24 @@ import { EventList } from '../../components/EventList';
 import { theme } from '../../constants/theme';
 import { useFavorites } from '../../hooks/useFavorites';
 import { useEvents } from '../../hooks/useEvents';
-import type { Event } from '../../types/event';
+import { useLocation } from '../../hooks/useLocation';
+import type { Event } from '../../src/domain/entities/Event';
 import { PreviewNotice } from '../../components/PreviewNotice';
 
 export default function FavoritesScreen() {
   const router = useRouter();
   const { favoriteIds, toggleFavorite } = useFavorites();
   const { events, isLoading, error } = useEvents();
+  const { getDistanceTo } = useLocation();
   const favoriteEvents = useMemo(
-    () => events.filter((event) => favoriteIds.has(event.id)),
-    [events, favoriteIds],
+    () =>
+      events
+        .filter((event) => favoriteIds.has(event.id))
+        .map((event) => ({
+          ...event,
+          distanceMeters: event.distanceMeters ?? getDistanceTo(event.latitude, event.longitude),
+        })),
+    [events, favoriteIds, getDistanceTo],
   );
 
   const handleEventPress = (event: Event) => {

@@ -1,7 +1,8 @@
-import type { Event } from '../types/event';
+import type { Event } from '../src/domain/entities/Event';
 
-// Dane podglądu UI; docelowo dostarczane przez repozytorium.
-export const mockEvents: Event[] = [
+// Dane startowe katalogu miejsc. SqliteScoutRepository zapisuje je do bazy przy uruchomieniu.
+// Stan odkrycia pochodzi z bazy (tabela discoveries), dlatego tutaj zawsze jest false.
+export const seedPlaces: Event[] = [
   {
     "id": "zuraw",
     imageAsset: require('../assets/places/zuraw.jpg'),
@@ -14,8 +15,10 @@ export const mockEvents: Event[] = [
     "title": "Żuraw nad Motławą",
     "category": "Historia",
     "location": "Długie Pobrzeże, Gdańsk",
+    "latitude": 54.3506,
+    "longitude": 18.6575,
     "xp": 100,
-    "isDiscovered": true,
+    "isDiscovered": false,
     "description": "Poznaj portową historię Gdańska.",
     "quest": "Przyjrzyj się drewnianej konstrukcji dawnego dźwigu."
   },
@@ -31,6 +34,8 @@ export const mockEvents: Event[] = [
     "title": "Fontanna Neptuna",
     "category": "Zabytki",
     "location": "Długi Targ, Gdańsk",
+    "latitude": 54.3486,
+    "longitude": 18.6532,
     "xp": 75,
     "isDiscovered": false,
     "description": "Odkryj symbol miasta w sercu Głównego Miasta.",
@@ -48,6 +53,8 @@ export const mockEvents: Event[] = [
     "title": "Góra Gradowa",
     "category": "Punkty widokowe",
     "location": "Góra Gradowa, Gdańsk",
+    "latitude": 54.3569,
+    "longitude": 18.6378,
     "xp": 150,
     "isDiscovered": false,
     "description": "Spójrz na panoramę miasta i tereny stoczniowe.",
@@ -65,6 +72,8 @@ export const mockEvents: Event[] = [
     "title": "Park Oliwski",
     "category": "Natura",
     "location": "Oliwa, Gdańsk",
+    "latitude": 54.4109,
+    "longitude": 18.5612,
     "xp": 125,
     "isDiscovered": false,
     "description": "Poznaj zieloną stronę miasta podczas spaceru alejkami.",
@@ -82,6 +91,8 @@ export const mockEvents: Event[] = [
     "title": "Brama Wyżynna",
     "category": "Zabytki",
     "location": "Wały Jagiellońskie, Gdańsk",
+    "latitude": 54.3496,
+    "longitude": 18.6458,
     "xp": 80,
     "isDiscovered": false,
     "description": "Rozpocznij eksplorację przy historycznej bramie miasta.",

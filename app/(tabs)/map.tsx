@@ -1,55 +1,168 @@
+import { useMemo, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { LeafletMap } from '../../components/LeafletMap';
+import type { LocationStatus } from '../../components/ProximityRadar';
+import { theme } from '../../constants/theme';
+import { useEvents } from '../../hooks/useEvents';
+import { useLocation } from '../../hooks/useLocation';
+
+const statusLabels: Record<LocationStatus, string> = {
+  ready: 'GPS aktywny',
+  loading: 'Ustalanie pozycji…',
+  denied: 'Brak zgody na GPS',
+  disabled: 'GPS wyłączony',
+  unavailable: 'GPS niedostępny',
+};
 
 export default function MapScreen() {
+  const router = useRouter();
+  const { events } = useEvents();
+  const { coords, locationStatus, refreshLocation, getDistanceTo } = useLocation();
+  const [centerTrigger, setCenterTrigger] = useState(0);
+
+  const enrichedEvents = useMemo(
+    () =>
+      events.map((event) => ({
+        ...event,
+        distanceMeters:
+          event.distanceMeters ?? getDistanceTo(event.latitude, event.longitude),
+      })),
+    [events, getDistanceTo],
+  );
+
+  const handleSelectEvent = (eventId: string) => {
+    router.push({
+      pathname: '/event/[id]',
+      params: { id: eventId },
+    });
+  };
+
+  const handleCenterPress = () => {
+    if (locationStatus !== 'ready') {
+      void refreshLocation();
+    }
+    setCenterTrigger((prev) => prev + 1);
+  };
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Mapa miejsc</Text>
-      <View style={styles.placeholder}>
-        <Ionicons name="map-outline" size={40} color="#4057D6" />
-        <Text style={styles.placeholderTitle}>Mapa pojawi się wkrótce</Text>
-        <Text style={styles.description}>
-          Widok mapy zostanie podłączony w ramach integracji GPS i map.
-        </Text>
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <View style={styles.header}>
+        <View style={styles.headerText}>
+          <Text style={styles.title}>Mapa miejsc</Text>
+          <Text style={styles.subtitle}>{statusLabels[locationStatus]}</Text>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Wyśrodkuj na mojej pozycji"
+          onPress={handleCenterPress}
+          style={({ pressed }) => [styles.locateButton, pressed && styles.pressed]}
+        >
+          <Ionicons
+            name={locationStatus === 'ready' ? 'locate' : 'refresh-outline'}
+            size={20}
+            color={theme.colors.primary}
+          />
+        </Pressable>
       </View>
-    </View>
+
+      <View style={styles.mapContainer}>
+        <LeafletMap
+          events={enrichedEvents}
+          userCoords={coords}
+          onSelectEvent={handleSelectEvent}
+          focusCenterTrigger={centerTrigger}
+        />
+      </View>
+
+      <View style={styles.legend}>
+        <View style={styles.legendItem}>
+          <View style={[styles.dot, { backgroundColor: theme.colors.primary }]} />
+          <Text style={styles.legendText}>Do odkrycia</Text>
+        </View>
+        <View style={styles.legendItem}>
+          <View style={[styles.dot, { backgroundColor: '#216449' }]} />
+          <Text style={styles.legendText}>Odkryte</Text>
+        </View>
+        <View style={styles.legendItem}>
+          <View style={[styles.dot, { backgroundColor: '#2563EB' }]} />
+          <Text style={styles.legendText}>Twoja pozycja</Text>
+        </View>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
-    backgroundColor: '#F7F8FC',
+    paddingHorizontal: theme.spacing.lg,
+    paddingBottom: theme.spacing.md,
+    backgroundColor: theme.colors.background,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingTop: theme.spacing.lg,
+    paddingBottom: theme.spacing.md,
+  },
+  headerText: {
+    flex: 1,
   },
   title: {
-    marginTop: 36,
-    color: '#1E2440',
-    fontSize: 30,
+    color: theme.colors.text,
+    fontSize: theme.typography.title,
     fontWeight: '700',
   },
-  placeholder: {
-    flex: 1,
+  subtitle: {
+    marginTop: 2,
+    color: theme.colors.textSecondary,
+    fontSize: theme.typography.caption,
+    fontWeight: '600',
+  },
+  locateButton: {
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    marginVertical: 24,
-    padding: 24,
+    borderRadius: theme.radius.pill,
     borderWidth: 1,
-    borderColor: '#E2E5F0',
-    borderRadius: 24,
-    backgroundColor: '#FFFFFF',
+    borderColor: theme.colors.border,
+    backgroundColor: theme.colors.surface,
   },
-  placeholderTitle: {
-    marginTop: 16,
-    color: '#1E2440',
-    fontSize: 18,
-    fontWeight: '700',
+  pressed: {
+    opacity: 0.75,
   },
-  description: {
-    marginTop: 8,
-    color: '#666D82',
-    fontSize: 15,
-    lineHeight: 23,
-    textAlign: 'center',
+  mapContainer: {
+    flex: 1,
+  },
+  legend: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginTop: theme.spacing.md,
+    paddingVertical: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.md,
+    borderRadius: theme.radius.md,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    backgroundColor: theme.colors.surface,
+  },
+  legendItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  legendText: {
+    color: theme.colors.textSecondary,
+    fontSize: theme.typography.caption,
+    fontWeight: '600',
   },
 });

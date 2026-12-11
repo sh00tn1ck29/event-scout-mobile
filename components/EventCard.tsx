@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { theme } from '../constants/theme';
-import type { Event } from '../types/event';
+import type { Event } from '../src/domain/entities/Event';
 import { FavoriteButton } from './FavoriteButton';
 import { EventImage } from './EventImage';
 import { QuestStatus, distanceLabel } from './QuestStatus';
@@ -30,12 +30,14 @@ export function EventCard({
           pressed && styles.pressed,
         ]}
       >
-        <EventImage
-          imageUrl={event.imageUrl}
-          imageAsset={event.imageAsset}
-          accessibilityLabel={event.title}
-          containerStyle={styles.imageContainer}
-        />
+        <View style={styles.imageWrapper}>
+          <EventImage
+            imageUrl={event.imageUrl}
+            imageAsset={event.imageAsset}
+            accessibilityLabel={event.title}
+            containerStyle={styles.imageContainer}
+          />
+        </View>
         <View style={styles.details}>
           <Text numberOfLines={1} style={styles.category}>
             {event.category}
@@ -91,15 +93,21 @@ const styles = StyleSheet.create({
   content: {
     minHeight: 144,
     flexDirection: 'row',
+    alignItems: 'stretch',
     padding: theme.spacing.md,
   },
   pressed: {
     opacity: 0.82,
   },
-  imageContainer: {
-    width: 104,
-    minHeight: 116,
+  imageWrapper: {
+    width: 112,
+    height: 120,
+    overflow: 'hidden',
     borderRadius: theme.radius.md,
+  },
+  imageContainer: {
+    width: '100%',
+    height: '100%',
   },
   details: {
     flex: 1,

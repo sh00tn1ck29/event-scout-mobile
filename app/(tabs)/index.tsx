@@ -8,42 +8,30 @@ import { SearchBar } from '../../components/SearchBar';
 import { theme } from '../../constants/theme';
 import { useFavorites } from '../../hooks/useFavorites';
 import { useEvents } from '../../hooks/useEvents';
-import type { Event } from '../../types/event';
+import { useLocation } from '../../hooks/useLocation';
+import type { Event } from '../../src/domain/entities/Event';
+import { ALL_CATEGORIES, filterEvents, getCategories } from '../../src/domain/rules/filterEvents';
 import { PreviewNotice } from '../../components/PreviewNotice';
 
 export default function HomeScreen() {
   const router = useRouter();
   const { favoriteIds, toggleFavorite } = useFavorites();
   const { events, isLoading, error } = useEvents();
+  const { getDistanceTo } = useLocation();
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('Wszystkie');
+  const [selectedCategory, setSelectedCategory] = useState(ALL_CATEGORIES);
 
-  const categories = useMemo(
-    () => [...new Set(events.map((event) => event.category))],
-    [events],
+  const categories = useMemo(() => getCategories(events), [events]);
+
+  // Reguły filtrowania są w domenie (src/domain/rules/filterEvents.ts); ekran tylko je wywołuje.
+  const visibleEvents = useMemo(
+    () =>
+      filterEvents(events, { query: searchQuery, category: selectedCategory }).map((event) => ({
+        ...event,
+        distanceMeters: getDistanceTo(event.latitude, event.longitude),
+      })),
+    [events, getDistanceTo, searchQuery, selectedCategory],
   );
-
-  const visibleEvents = useMemo(() => {
-    const normalizedQuery = searchQuery.trim().toLocaleLowerCase('pl-PL');
-
-    return events.filter((event) => {
-      const matchesCategory =
-        selectedCategory === 'Wszystkie' ||
-        event.category === selectedCategory;
-      const matchesSearch =
-        normalizedQuery.length === 0 ||
-        [
-          event.title,
-          event.description,
-          event.category,
-          event.location,
-        ].some((value) =>
-          value.toLocaleLowerCase('pl-PL').includes(normalizedQuery),
-        );
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [events, searchQuery, selectedCategory]);
 
   const handleEventPress = (event: Event) => {
     router.push({

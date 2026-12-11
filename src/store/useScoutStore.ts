@@ -1,10 +1,9 @@
 import { useStore } from 'zustand';
-import { mockEvents } from '../../data/mockEvents';
-import { PreviewScoutRepository } from '../infrastructure/storage/PreviewScoutRepository';
+import { useCases } from '../di/container';
 import { createScoutStore, type ScoutState } from './createScoutStore';
 
-// Replace this preview adapter with Natalia's SQLite implementation.
-export const scoutStore = createScoutStore(new PreviewScoutRepository(mockEvents));
+/** Jeden wspólny store dla wszystkich ekranów. */
+export const scoutStore = createScoutStore(useCases);
 
 export function useScoutStore<T>(selector: (state: ScoutState) => T): T {
   return useStore(scoutStore, selector);

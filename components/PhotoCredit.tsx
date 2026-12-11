@@ -1,6 +1,6 @@
 import { Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { theme } from '../constants/theme';
-import type { Event } from '../types/event';
+import type { Event } from '../src/domain/entities/Event';
 
 export function PhotoCredit({ credit }: { credit: NonNullable<Event['imageCredit']> }) {
   async function open(url: string) {

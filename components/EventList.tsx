@@ -1,6 +1,6 @@
 import { FlatList, StyleSheet, View } from 'react-native';
 import { theme } from '../constants/theme';
-import type { Event } from '../types/event';
+import type { Event } from '../src/domain/entities/Event';
 import { EmptyState } from './EmptyState';
 import { EventCard } from './EventCard';
 import { LoadingIndicator } from './LoadingIndicator';
@@ -52,6 +52,7 @@ export function EventList({
 
   return (
     <FlatList
+      style={styles.list}
       data={events}
       keyExtractor={(event) => event.id}
       renderItem={({ item }) => (
@@ -71,11 +72,16 @@ export function EventList({
         events.length === 0 && styles.emptyContent,
       ]}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      nestedScrollEnabled
     />
   );
 }
 
 const styles = StyleSheet.create({
+  list: {
+    flex: 1,
+  },
   stateContainer: {
     flex: 1,
     justifyContent: 'center',

@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { theme } from '../constants/theme';
-import type { Event } from '../types/event';
+import type { Event } from '../src/domain/entities/Event';
 
 export function QuestStatus({ event }: { event: Event }) {
   return <View style={styles.row}>
